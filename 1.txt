@@ -1,0 +1,230 @@
+ 
+#include <iostream> 
+#include <string> 
+using namespace std; 
+ 
+// Функция для очистки консоли 
+void clearConsole() { 
+#ifdef _WIN32 
+    system("cls"); 
+#else 
+    system("clear"); 
+#endif 
+} 
+ 
+// Функция для отображения горизонтальной линии 
+void drawHorizontalLine(int length, char texture) { 
+    setlocale(LC_ALL, "RU"); 
+    cout << "[ + ] Результат:" << endl; 
+    cout << endl; 
+    int i = 0; 
+    while (i < length) { 
+        cout << texture << " "; 
+        i++; 
+    } 
+    cout << endl << endl; 
+} 
+ 
+// Функция для отображения вертикальной линии 
+void drawVerticalLine(int length, char texture) { 
+    setlocale(LC_ALL, "RU"); 
+    cout << "[ + ] Результат:" << endl; 
+    cout << endl; 
+    int i = 0; 
+    while (i < length) { 
+        cout << texture << endl; 
+        i++; 
+    } 
+    cout << endl; 
+} 
+ 
+// Функция для отображения квадрата 
+void drawSquare(int size, char texture) { 
+    setlocale(LC_ALL, "RU"); 
+    cout << "[ + ] Результат:" << endl; 
+    cout << endl; 
+    int i = 0; 
+    while (i < size) { 
+        int j = 0; 
+        while (j < size) { 
+            cout << texture << " "; 
+            j++; 
+        } 
+        cout << endl; 
+        i++; 
+    } 
+    cout << endl; 
+} 
+ 
+// Функция для отображения прямоугольника 
+void drawRectangle(int width, int height, char texture) { 
+    setlocale(LC_ALL, "RU"); 
+    cout << "[ + ] Результат:" << endl; 
+    cout << endl; 
+    int i = 0; 
+    while (i < height) { 
+        int j = 0; 
+        while (j < width) { 
+            cout << texture << " "; 
+            j++; 
+        } 
+        cout << endl; 
+        i++; 
+    } 
+    cout << endl; 
+} 
+ 
+// Функция для отображения треугольника 
+void drawTriangle(int height, char texture) { 
+    setlocale(LC_ALL, "RU"); 
+    cout << "[ + ] Результат:" << endl; 
+    cout << endl; 
+    int i = 0; 
+    while (i < height) { 
+        int j = 0; 
+        while (j <= i) { 
+            cout << texture << " "; 
+            j++; 
+        } 
+        cout << endl; 
+        i++; 
+    } 
+    cout << endl; 
+} 
+ 
+// Функция для работы с линией 
+void lineMenu() { 
+    setlocale(LC_ALL, "RU"); 
+    int type; 
+    cout << "[ + ] Фигура: \"Линия\"" << endl; 
+    cout << "[ 1 ] Горизонтальная" << endl; 
+    cout << "[ 2 ] Вертикальная" << endl; 
+    cout << "[ + ] Выберите тип: "; 
+    cin >> type; 
+ 
+    if (type == 1 || type == 2) { 
+        int length; 
+        char texture; 
+ 
+        cout << "[ + ] Длина линии: "; 
+        cin >> length; 
+        cout << "[ + ] Текстура линии: "; 
+        cin >> texture; 
+ 
+        clearConsole(); 
+ 
+        if (type == 1) { 
+            drawHorizontalLine(length, texture); 
+        } 
+        else { 
+            drawVerticalLine(length, texture); 
+        } 
+    } 
+    else { 
+        cout << "[ ! ] Ошибка: выберите тип 1 или 2" << endl; 
+    } 
+} 
+ 
+// Функция для работы с квадратом 
+void squareMenu() { 
+    setlocale(LC_ALL, "RU"); 
+    int size; 
+    char texture; 
+ 
+    cout << "[ + ] Фигура: \"Квадрат\"" << endl; 
+    cout << "[ + ] Размер квадрата: "; 
+    cin >> size; 
+    cout << "[ + ] Текстура квадрата: "; 
+    cin >> texture; 
+ 
+    clearConsole(); 
+    drawSquare(size, texture); 
+} 
+ 
+// Функция для работы с прямоугольником 
+void rectangleMenu() { 
+    setlocale(LC_ALL, "RU"); 
+    int width, height; 
+    char texture; 
+ 
+    cout << "[ + ] Фигура: \"Прямоугольник\"" << endl; 
+    cout << "[ + ] Ширина прямоугольника: "; 
+    cin >> width; 
+    cout << "[ + ] Высота прямоугольника: "; 
+    cin >> height; 
+    cout << "[ + ] Текстура прямоугольника: "; 
+    cin >> texture; 
+ 
+    clearConsole(); 
+    drawRectangle(width, height, texture); 
+} 
+ 
+// Функция для работы с треугольником 
+void triangleMenu() { 
+    setlocale(LC_ALL, "RU"); 
+    int height; 
+    char texture; 
+ 
+    cout << "[ + ] Фигура: \"Треугольник\"" << endl;cout << "[ + ] Высота треугольника: "; 
+    cin >> height; 
+    cout << "[ + ] Текстура треугольника: "; 
+    cin >> texture; 
+ 
+    clearConsole(); 
+    drawTriangle(height, texture); 
+} 
+ 
+int main() { 
+    int choice; 
+ 
+    while (true) { 
+        setlocale(LC_ALL, "RU"); 
+        // Главное меню 
+        cout << "[ + ] Программа - \"Геометрические фигуры\"" << endl; 
+        cout << endl; 
+        cout << "[ 1 ] Линия" << endl; 
+        cout << "[ 2 ] Квадрат" << endl; 
+        cout << "[ 3 ] Прямоугольник" << endl; 
+        cout << "[ 4 ] Треугольник" << endl; 
+        cout << "[ 5 ] Выйти" << endl; 
+        cout << endl; 
+        cout << "[ + ] Выберите фигуру: "; 
+        cin >> choice; 
+ 
+        if (choice == 5) { 
+            cout << "[ + ] Выход из программы. До свидания!" << endl; 
+            break; 
+        } 
+ 
+        clearConsole(); 
+ 
+        // Обработка выбора фигуры 
+        switch (choice) { 
+        case 1: 
+            lineMenu(); 
+            break; 
+        case 2: 
+            squareMenu(); 
+            break; 
+        case 3: 
+            rectangleMenu(); 
+            break; 
+        case 4: 
+            triangleMenu(); 
+            break; 
+        default: 
+            cout << "[ ! ] Ошибка: выберите фигуру от 1 до 5" << endl; 
+            break; 
+        } 
+ 
+        // Пауза перед возвратом в главное меню 
+        if (choice >= 1 && choice <= 4) { 
+            cout << "[ + ] Нажмите Enter для продолжения..."; 
+            cin.ignore(); 
+            cin.get(); 
+            clearConsole(); 
+        } 
+    } 
+ 
+    return 0; 
+}
